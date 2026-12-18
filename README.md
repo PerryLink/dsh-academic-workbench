@@ -8,6 +8,7 @@ DeepSeek Harness 的**科研工作台**（skill-only 插件）。它只注册三
 
 ```sh
 dsh plugin add @perrylink/dsh-research-suite
+dsh plugin add dsh-research-skills
 dsh plugin add dsh-grant-cn
 dsh plugin add dsh-nsfc-form-check
 dsh plugin add dsh-irb
