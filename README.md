@@ -4,6 +4,16 @@ DeepSeek Harness 的**科研工作台**（skill-only 插件）。它只注册三
 
 > 社区插件，与 DeepSeek 官方无关。它是“可审计科研工作台”，不是通用检索/PDF/LaTeX/实验/算力工作台。
 
+## 安装（GitHub Release，当前可用）
+
+从 [最新 Release](https://github.com/PerryLink/dsh-academic-workbench/releases/latest) 下载 `dsh-academic-workbench-0.1.0.tgz`，然后：
+
+```sh
+dsh plugin --profile <name> add ./dsh-academic-workbench-0.1.0.tgz
+```
+
+当前 npm 首版尚未发布；GitHub Release 提供可安装 tarball。前置包若也未在 npm，请按各自 README 的 GitHub Release/固定 commit 方式安装。
+
 ## 安装与前置
 
 ```sh
