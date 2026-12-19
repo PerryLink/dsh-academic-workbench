@@ -8,6 +8,7 @@ test('loads the academic skills', () => {
   for (const skill of skills) {
     assert.ok(skill.description.length > 20)
     assert.ok(skill.whenToUse.length > 10)
+    assert.match(skill.content, /未运行/u)
   }
   assert.ok(skills.find(skill => skill.name === 'academic-submission').content.includes('manuscript_check'))
   assert.ok(skills.find(skill => skill.name === 'academic-grant-ethics').content.includes('irb_check'))
@@ -37,4 +38,25 @@ test('registers the skill and honours enabled', () => {
   registered.length = 0
   apply(ctx, { enabled: false })
   assert.equal(registered.length, 0)
+})
+
+test('registers the /science discovery command', () => {
+  const commands = []
+  const ctx = {
+    get: name => name === 'skills'
+      ? { register: () => () => {} }
+      : name === 'commands'
+        ? { register: command => { commands.push(command); return () => {} } }
+        : undefined,
+    effect: fn => fn(),
+  }
+  apply(ctx, {})
+  assert.deepEqual(commands.map(command => command.name), ['science'])
+  const sent = []
+  const result = commands[0].handler({ agent: { steer: message => sent.push(message) }, rawInput: 'NSFC 预检' })
+  assert.equal(result.kind, 'success')
+  assert.match(result.text, /已交给/u)
+  assert.equal(sent.length, 1)
+  assert.match(sent[0].content[0].text, /academic-submission/u)
+  assert.match(sent[0].content[0].text, /NSFC 预检/u)
 })

@@ -1,0 +1,13 @@
+{
+  "title": "Synthetic DMP for smoke testing",
+  "dataDescription": "Synthetic tabular data",
+  "collection": "Synthetic collection",
+  "documentation": "Synthetic codebook",
+  "storage": "Synthetic local storage",
+  "security": "Synthetic access control",
+  "sharing": "Only synthetic data",
+  "retention": "Synthetic retention period",
+  "roles": "Synthetic roles",
+  "legalBasis": "Synthetic basis",
+  "costs": "Synthetic costs"
+}

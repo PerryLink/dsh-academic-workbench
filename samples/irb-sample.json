@@ -1,0 +1,17 @@
+{
+  "title": "Synthetic study for IRB checklist smoke testing",
+  "pi": "Synthetic PI",
+  "purpose": "Synthetic example",
+  "design": "Observational synthetic cohort",
+  "participants": "Synthetic adult participants",
+  "recruitment": "Synthetic recruitment",
+  "informedConsent": "Synthetic consent process",
+  "risks": "Minimal synthetic risk",
+  "benefits": "Synthetic benefit",
+  "confidentiality": "Synthetic de-identification",
+  "vulnerableGroups": "none",
+  "compensation": "none",
+  "conflicts": "none",
+  "retention": "Synthetic retention",
+  "dissemination": "Synthetic dissemination"
+}
