@@ -8,6 +8,8 @@
 
 ## 最小验收
 
+可在 Web 的 preset 列表选择 **Academic research**（本包提供），也可继续用 Standard + `/science`。
+
 1. Standard 预设中，输入 `/science submission`（或“用 academic-submission 技能检查 manuscript-sample.md”）。
 2. 期望：`manuscript_check` 报出缺失项/定位；`statcheck`、`cite_verify`、`retraction_watch` 检查可定位；列出“未检查项”；不代写、不承诺录用。
 3. `/science grant`：`grant_check`/`nsfc_form_check`/`irb_check`/`dmp_check`/`dataset_card` 只出清单/缺口，不出“通过/合规/资助”结论。
