@@ -24,6 +24,7 @@ try {
   for (const id of ['dsh-academic-workbench', 'dsh-research-suite', 'dsh-research-skills', 'dsh-grant-cn', 'dsh-nsfc-form-check', 'dsh-irb', 'dsh-dmp', 'dsh-dataset-card', 'dsh-lit-harvest', 'dsh-sr-ledger', 'dsh-meta-analysis', 'dsh-deliverables']) {
     if (!config.includes(`id: ${id}`)) throw new Error(`missing plugin row: ${id}`)
   }
+  if (!config.includes('id: preset-science')) throw new Error('missing preset-science row')
   console.log('PASS academic profile install')
 } finally {
   rmSync(home, { recursive: true, force: true })
