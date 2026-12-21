@@ -9,10 +9,10 @@ DeepSeek Harness 的**科研工作台**（skill-only 插件）。它只注册三
 
 ## 安装（npm）
 
-0.1.2 起可从 npm 安装：
+0.1.3 起可从 npm 安装：
 
 ```sh
-dsh plugin --profile <name> add dsh-academic-workbench@0.1.2
+dsh plugin --profile <name> add dsh-academic-workbench@0.1.3
 ```
 
 也可以下载 [最新 Release](https://github.com/PerryLink/dsh-academic-workbench/releases/latest) 的 `dsh-academic-workbench-0.1.2.tgz` 后离线安装：

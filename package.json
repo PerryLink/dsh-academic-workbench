@@ -1,6 +1,6 @@
 {
   "name": "dsh-academic-workbench",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Academic research workbench for DeepSeek Harness: registers submission, grant/ethics and systematic-review skills that orchestrate existing research tools for preflight, NSFC/IRB/DMP/dataset checks and evidence packages.",
   "type": "module",
   "main": "./index.js",
