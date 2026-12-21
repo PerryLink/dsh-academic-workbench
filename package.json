@@ -58,5 +58,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-academic-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-academic-workbench/issues"
   }
 }
