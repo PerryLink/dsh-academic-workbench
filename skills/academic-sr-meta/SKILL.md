@@ -11,7 +11,7 @@ whenToUse: 用户要做系统综述、PRISMA 流程、Meta 分析、证据表或
 - `dsh-lit-harvest`：`lit_search`、`lit_sufficiency`、`lit_harvest_run`
 - `dsh-sr-ledger`：`sr_init`、`sr_import`、`sr_screen`、`sr_prisma`
 - `dsh-meta-analysis`：`ma_pool`、`ma_convert`、`ma_report`
-- `dsh-research-suite` 的 `claim_check`、`cite_verify`、`retraction_watch`、`research_report`
+- `dsh-research-pack` 的 `claim_check`、`cite_verify`、`retraction_watch`、`research_report`
 - `dsh-deliverables`：需要 HTML/Word 时用 `research-deliver`
 - 工具缺失时写“未运行”，不要用模型记忆替代检索/筛选/合并。
 

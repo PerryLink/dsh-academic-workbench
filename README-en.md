@@ -1,83 +1,101 @@
 # dsh-academic-workbench
 
-An **academic research workbench** (skill-only plugin) for DeepSeek Harness. It registers three skills — `academic-submission` (manuscript preflight/submission), `academic-grant-ethics` (grants, ethics, DMP, datasets) and `academic-sr-meta` (systematic review/meta-analysis) — plus the `/science` command and an `Academic research` preset built from existing host plugins. All actual computation and checks are performed by existing research tools; the package adds no tools, storage, network access or model calls.
+**Auditable academic research workbench (skill-only plugin) for DeepSeek Harness, providing `/science`, the `Academic research` preset, and 3 workflow skills.**
 
-> **Unofficial plugin**: community-maintained, not affiliated with or endorsed by DeepSeek; not reviewed, certified or security-audited by DeepSeek. It is an “auditable research workbench”, not a general search/PDF/LaTeX/experiment/compute workbench.
-> 中文: [README.md](README.md)
+[简体中文](README.md)
 
-Last verified: 2026-12-19 · DeepSeek Harness `0.3.0-rc.4` (`dsh --version`) · Node `v24.22.3`.
+<!-- automd:npm-downloads -->
+> npm total downloads: **780** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-academic-workbench); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
 
-## Install (npm)
+## Overview
 
-Version 0.1.3 is available on npm:
+`dsh-academic-workbench` is a lightweight, skill-only workbench plugin for DeepSeek Harness. It registers three structured research skills — `academic-submission`, `academic-grant-ethics`, and `academic-sr-meta` — together with the `/science` command and the `Academic research` preset.
 
-```sh
-dsh plugin --profile <name> add dsh-academic-workbench@0.1.3
+All computations, checks, and evidence recording are delegated to existing research plugins mounted in the host. This plugin adds no new tools, no local storage, no network calls, and no extra model invocations.
+
+## Quick Start
+
+Install from npm into your DeepSeek Harness profile:
+
+```bash
+dsh plugin --profile <name> add dsh-academic-workbench
 ```
 
-Alternatively, download `dsh-academic-workbench-0.1.2.tgz` from the [latest Release](https://github.com/PerryLink/dsh-academic-workbench/releases/latest) and install it offline:
+You can also download the `.tgz` tarball from the [latest Release](https://github.com/PerryLink/dsh-academic-workbench/releases/latest) for offline installation. Recommended companion packages:
 
-```sh
-dsh plugin --profile <name> add ./dsh-academic-workbench-0.1.2.tgz
-```
-
-Prerequisites:
-
-```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-suite
+```bash
+dsh plugin --profile <name> add dsh-research-pack
 dsh plugin --profile <name> add dsh-research-skills
 dsh plugin --profile <name> add dsh-grant-cn
 dsh plugin --profile <name> add dsh-nsfc-form-check
-dsh plugin --profile <name> add dsh-irb
-dsh plugin --profile <name> add dsh-dmp
-dsh plugin --profile <name> add dsh-dataset-card
-dsh plugin --profile <name> add dsh-lit-harvest
-dsh plugin --profile <name> add dsh-sr-ledger
-dsh plugin --profile <name> add dsh-meta-analysis
-dsh plugin --profile <name> add dsh-deliverables
 ```
 
-If the research suite is not yet on npm, install it from its README via a pinned GitHub commit. Missing tools are reported explicitly as “not run”.
+Switch to the `Academic research` preset or run `/science` to start a guided workflow.
 
-## 3–5 minute quick start
+## Core Capabilities
 
-1. Install this package and the prerequisites above.
-2. Start the profile (for example `dsh web`), choose **Academic research** in the preset list if the host lists it, or stay on **Standard** and use `/science`.
-3. Type `/science submission check samples/manuscript-sample.md` for a submission preflight, or `/science grant` / `/science sr`; the synthetic samples are `samples/manuscript-sample.md`, `samples/irb-sample.json` and `samples/dmp-sample.json`.
-4. Expected behavior: tools such as `manuscript_check` report localized missing items/findings; statistics, citation, retraction and reproducibility checks report only reviewable results; list “not checked” items explicitly; missing tools are reported as “not run”.
-5. Boundaries: ethics/funding/journals receive lists, gaps and evidence only — never an “approved/compliant/accepted/funded” conclusion; no ghostwriting of manuscripts or applications; no fabricated citations or data; inclusion/exclusion and RoB/GRADE decisions stay with humans.
-6. The `Academic research` preset only composes existing host plugins and adds a persona constraint (`cordis.patch.yml` entry `preset-science`, `id: science`); it implements no UI and adds no tools. See [samples/README.md](samples/README.md) for synthetic samples and acceptance steps.
+- **Submission Pre-Check (`academic-submission`)**: Orchestrates citation verification, claim checking, statistical checks, retraction screening, and manuscript compliance.
+- **Grant & Ethics Compliance (`academic-grant-ethics`)**: Coordinates domestic grant checks, IRB ethics checklists, data management plans (DMP), and dataset cards.
+- **Systematic Review & Meta-Analysis (`academic-sr-meta`)**: Guides PRISMA screening ledgers and reproducible meta-analysis workflows.
+- **`/science` Command & `Academic research` Preset**: Provides a single entry point to activate the workbench rules and skill routing.
 
-## What it does
+## How It Works
 
-- `academic-submission`: pre-submission structure/reporting guidelines/statements, statistics, citations, retractions, images, reproducibility checklist and reviewer-response coverage; outputs a findings list and reproducibility report card.
-- `academic-grant-ethics`: grant/NSFC preflight, ethics checklist, DMP and dataset cards; lists and gaps only, no approval/compliance conclusions.
-- `academic-sr-meta`: systematic review and meta-analysis; PRISMA counts, dual-screening trace, pooled effects/heterogeneity, evidence pack; does not perform search or inclusion decisions.
-- Produces HTML/Word/PPT through `research-deliver` from `dsh-deliverables`.
+1. You invoke `/science` or select the `Academic research` preset to start a task.
+2. The active skill inspects which underlying research tools are mounted in the current DeepSeek Harness session and dispatches checks in order.
+3. Whenever an expected companion plugin is not installed, the workbench explicitly reports that step as "not run" rather than guessing or fabricating results.
 
-## Security, permissions and data
+## Commands, Tools & UI
 
-- **Skill-only plus an existing-plugin preset**: runtime code only loads the skills and registers commands; the preset composes existing host plugins and defines no new tools, storage or external endpoint.
-- **Permissions**: calls only installed research tools; does not replace search/submission/ethics systems; actual permissions come from the prerequisite packages and the DSH permission model.
-- **Credentials**: never reads, stores or transmits passwords, OTPs, verification codes or API keys.
-- **Data**: the package itself sends no data out; unpublished full texts, raw data and personal information do not go to the model, logs or screenshots; PII is handled locally/redacted; datasets keep only hashes and detection results. Host web/fs tools reused by the preset remain governed by DSH and profile permissions.
-- **Telemetry**: none. No analytics, crash reporting or external endpoints.
+| Surface | Name | Purpose |
+| --- | --- | --- |
+| Command | `/science` | Launches the academic research workbench workflow |
+| Preset | `Academic research` | Activates the auditable research orchestration preset |
+| Skill | `academic-submission` | End-to-end manuscript pre-check and submission workflow |
+| Skill | `academic-grant-ethics` | Grant, ethics/IRB, DMP, and dataset card workflow |
+| Skill | `academic-sr-meta` | Systematic review ledger and meta-analysis workflow |
 
-## Boundaries
+## Configuration
 
-- Does not replace search/PDF/translation/LaTeX/lab notebooks/ELN/LIMS/GPU/compute/general editing.
-- Does not replace IRB, funder, journal, advisor or author decisions; no “approved/compliant/accepted/funded” conclusions.
-- No ghostwriting of manuscripts/applications; no fabricated citations/data; do not hide unchecked items.
-- No upload of unpublished full texts/raw data to the cloud; manage authorization, redaction and local retention.
-- Images report suspected/duplicated regions only, not “fraud”; statistics/citations report only locatable results.
+This skill-only plugin requires no configuration. See [docs/configuration.md](docs/configuration.md) for mount details and companion package notes.
 
-## Compatibility and verification
+## Security Boundaries, Permissions & Known Limitations
 
-- `engines.node`: `^22.19.0 || >=24.0.0`; `engines.dsh`: covers `0.2.x` through `<0.4.0-0`. Verified with DeepSeek Harness `0.3.0-rc.4` and Node `v24.22.3`; as of 2026-12-19 `0.3.0` final had not been released, so no claim is made for `0.3.0` final.
-- 2026-12-19: `npm test` **11/11 passed** (skill loading, frontmatter edges, command registration/fallback, package metadata).
-- 2026-12-19: installed this package's tarball into a temporary `DSH_HOME` profile and confirmed its plugin row in `--dump-config`; all five workbench packages install this way.
-- Not run against real manuscripts/ethics/funding applications; `samples/` is synthetic, not a real manuscript or a ready-to-submit official template, and `demo.html` is a static demo page, not a DSH screenshot. The bundled `scripts/e2e.mjs` can smoke-test the install chain.
+- **Zero extra permissions**: Registers no executable tools, performs no file I/O, makes no network requests, and issues no direct model calls.
+- **Honest degradation**: Missing companion tools are transparently reported as "not run".
+- **Scope**: Designed for orchestrating auditable research plugins; it is not a general web search engine, PDF/LaTeX compiler, or compute runner.
 
-## License
+## Compatibility
 
-Apache-2.0
+<!-- automd:compat -->
+DeepSeek Harness `>= 0.3.0-rc.4` · Node.js `>= 22.19.0` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- automd:compat -->
+
+## Extensions & Advanced Usage
+
+- **Modular installation**: Install only the subset of companion plugins you need (for example, `dsh-research-pack` for manuscript and review workflows, or add `dsh-grant-cn`, `dsh-irb`, `dsh-dmp`, and `dsh-dataset-card` for grant and compliance work).
+
+## FAQ
+
+**Can I use `dsh-academic-workbench` without installing every companion plugin?**
+Yes. Installed tools run normally, and any step whose tool is absent is explicitly reported as "not run".
+
+**Does this plugin send my manuscript to external servers?**
+No. `dsh-academic-workbench` contains no network code; any network behavior comes strictly from the underlying research plugins you choose to install.
+
+## Ecosystem & Interoperability
+
+`dsh-academic-workbench` sits on top of `dsh-research-pack`, `dsh-research-skills`, `dsh-grant-cn`, `dsh-nsfc-form-check`, and related PerryLink research plugins. Browse the full catalog in [docs/family.md](docs/family.md).
+
+## Development & License
+
+```bash
+pnpm install
+pnpm test
+pnpm build
+```
+
+Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliated with DeepSeek and not officially audited or certified.
+
+<!-- automd:footer -->

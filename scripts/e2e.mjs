@@ -14,14 +14,14 @@ const run = args => {
 }
 try {
   const specs = [
-    '@perrylink/dsh-research-suite@0.1.18', 'dsh-research-skills@0.1.12', 'dsh-grant-cn@0.2.1',
+    'dsh-research-pack@0.1.27', 'dsh-research-skills@0.1.12', 'dsh-grant-cn@0.2.1',
     'dsh-nsfc-form-check@0.2.23', 'dsh-irb@0.1.12', 'dsh-dmp@0.1.12', 'dsh-dataset-card@0.1.12',
     'dsh-lit-harvest@0.1.11', 'dsh-sr-ledger@0.2.12', 'dsh-meta-analysis@0.1.15',
     'dsh-deliverables@0.1.2', root,
   ]
   for (const spec of specs) run(['plugin', '--profile', profile, 'add', spec])
   const config = run(['--profile', profile, '--dump-config'])
-  for (const id of ['dsh-academic-workbench', 'dsh-research-suite', 'dsh-research-skills', 'dsh-grant-cn', 'dsh-nsfc-form-check', 'dsh-irb', 'dsh-dmp', 'dsh-dataset-card', 'dsh-lit-harvest', 'dsh-sr-ledger', 'dsh-meta-analysis', 'dsh-deliverables']) {
+  for (const id of ['dsh-academic-workbench', 'dsh-research-pack', 'dsh-research-skills', 'dsh-grant-cn', 'dsh-nsfc-form-check', 'dsh-irb', 'dsh-dmp', 'dsh-dataset-card', 'dsh-lit-harvest', 'dsh-sr-ledger', 'dsh-meta-analysis', 'dsh-deliverables']) {
     if (!config.includes(`id: ${id}`)) throw new Error(`missing plugin row: ${id}`)
   }
   if (!config.includes('id: preset-science')) throw new Error('missing preset-science row')

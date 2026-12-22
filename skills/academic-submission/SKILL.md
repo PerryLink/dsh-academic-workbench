@@ -8,7 +8,7 @@ whenToUse: 用户准备投稿、做投稿前自检、需要审稿回复覆盖/�
 
 ## 前置
 
-- `@perrylink/dsh-research-suite`（`manuscript_check`、`statcheck`、`cite_verify`、`claim_check`、`retraction_watch`、`repro_audit`、`research_report` 等）
+- `dsh-research-pack`（`manuscript_check`、`statcheck`、`cite_verify`、`claim_check`、`retraction_watch`、`repro_audit`、`research_report` 等）
 - `dsh-research-skills`（`manuscript-preflight`、`reviewer-response` 等 SOP）
 - `dsh-deliverables`（需要 HTML/Word 交付时用 `research-deliver`）
 - 工具缺失时明确“未运行”；不要用模型记忆替代检查。
