@@ -31,7 +31,9 @@ dsh plugin --profile <name> add dsh-grant-cn
 dsh plugin --profile <name> add dsh-nsfc-form-check
 ```
 
-挂载后在对话中切换至 `Academic research` 预设或输入 `/science` 即可开始。
+> **使用前注意**：本插件为**纯技能编排层（CLI 安装，Desktop GUI 显示为 `not-bundle` 属正常现象）**。建议先安装核心科研套件 `dsh-research-pack`（旧名 `dsh-research-suite`）并在会话中运行一次 `research_doctor` 确认底层工具就绪；缺少的前置工具会被明确标为“未运行（not run）”。
+
+挂载后在对话中切换至 `Academic research` 预设或输入 `/science`（例如直接发送：`/science 帮我按投稿前预检清单核查当前目录的论文草稿`）即可开始。
 
 ## 核心能力
 

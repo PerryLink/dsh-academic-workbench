@@ -31,7 +31,9 @@ dsh plugin --profile <name> add dsh-grant-cn
 dsh plugin --profile <name> add dsh-nsfc-form-check
 ```
 
-Switch to the `Academic research` preset or run `/science` to start a guided workflow.
+> **Before you start**: This is a **skill-only orchestration plugin (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Install the canonical research suite `dsh-research-pack` (formerly `dsh-research-suite`) first and run `research_doctor` in chat to verify underlying tools; any missing companion plugin is reported as "not run".
+
+Switch to the `Academic research` preset or run `/science` (for example: `/science Run the pre-submission checklist on the draft manuscript in this directory`) to start a guided workflow.
 
 ## Core Capabilities
 
