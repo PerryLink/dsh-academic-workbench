@@ -8,7 +8,7 @@ const profile = 'e2e-academic'
 const home = mkdtempSync(path.join(tmpdir(), 'dsh-academic-e2e-'))
 const env = { ...process.env, DSH_HOME: home }
 const run = args => {
-  const r = spawnSync(dsh, args, { cwd: root, env, encoding: 'utf8' })
+  const r = spawnSync(dsh, args, { cwd: root, env, encoding: 'utf8', windowsHide: true })
   if (r.status !== 0) throw new Error(`dsh ${args.join(' ')} failed: ${(r.stderr || r.stdout || '').slice(0, 1000)}`)
   return r.stdout
 }
