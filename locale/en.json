@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Academic Workbench",
+    "description": "Skill-only auditable research workbench for DeepSeek Harness: provides /science command, Academic research preset, and three research workflow skills with zero extra tools or network access.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

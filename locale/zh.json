@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "可审计科研工作台",
+    "description": "面向 DeepSeek Harness 的纯技能科研工作台：提供 /science 命令、Academic research 预设与论文投稿、课题伦理、系统综述三套工作流技能，零额外工具与网络权限。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

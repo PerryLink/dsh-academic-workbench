@@ -6,6 +6,7 @@
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -13,9 +14,11 @@
     "skills",
     "samples",
     "scripts",
+    "locale",
     "cordis.patch.yml",
     "README.md",
     "README-en.md",
+    "README-*.md",
     "docs/*.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -47,7 +50,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --test test/*.test.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
+    "check": "node --test test/*.test.mjs && pnpm run check:readmes",
     "e2e": "node scripts/e2e.mjs"
   },
   "license": "Apache-2.0",
